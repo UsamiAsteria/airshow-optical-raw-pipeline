@@ -1,0 +1,3 @@
+# AMD ROCm 6.x GPU Requirements (runs identical 10x fused mega-kernels via HIPRTC!)
+-r requirements-core.txt
+cupy-rocm-6-0>=13.3.0

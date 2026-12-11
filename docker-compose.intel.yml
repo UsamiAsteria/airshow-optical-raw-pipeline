@@ -1,0 +1,28 @@
+services:
+  airshow-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile.intel
+      args:
+        OFFLINE_WHEELS: "${OFFLINE_WHEELS:-0}"
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-}"
+    image: airshow-optical-pipeline:v10-intel
+    container_name: airshow-optical-pipeline-intel
+    ipc: host
+    restart: unless-stopped
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    ports:
+      - "${AIRSHOW_PORT:-8765}:8765"
+    environment:
+      # Auto-detects Intel Arc / Iris Xe / UHD OpenCL (cv2.UMat), or falls back cleanly to Multi-Core CPU!
+      - AIRSHOW_BACKEND=${AIRSHOW_BACKEND:-auto}
+      - TZ=Asia/Shanghai
+    volumes:
+      - "${RAW_INPUT_DIR:-./data/input}:/data/input"
+      - "${WORK_DIR:-./data/work}:/data/work"
+      - "${OUTPUT_DIR:-./data/output}:/data/output"
+    command: ["ui", "--host", "0.0.0.0", "--port", "8765", "--data-dir", "/data"]

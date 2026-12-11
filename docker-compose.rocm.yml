@@ -1,0 +1,31 @@
+services:
+  airshow-pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile.rocm
+      args:
+        OFFLINE_WHEELS: "${OFFLINE_WHEELS:-0}"
+        PIP_INDEX_URL: "${PIP_INDEX_URL:-}"
+    image: airshow-optical-pipeline:v10-rocm
+    container_name: airshow-optical-pipeline-rocm
+    ipc: host
+    restart: unless-stopped
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    security_opt:
+      - seccomp:unconfined
+    ports:
+      - "${AIRSHOW_PORT:-8765}:8765"
+    environment:
+      - AIRSHOW_BACKEND=rocm
+      - AIRSHOW_VRAM_TARGET_UTIL=${AIRSHOW_VRAM_TARGET_UTIL:-0.95}
+      - TZ=Asia/Shanghai
+    volumes:
+      - "${RAW_INPUT_DIR:-./data/input}:/data/input"
+      - "${WORK_DIR:-./data/work}:/data/work"
+      - "${OUTPUT_DIR:-./data/output}:/data/output"
+    command: ["ui", "--host", "0.0.0.0", "--port", "8765", "--data-dir", "/data"]

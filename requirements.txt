@@ -1,0 +1,2 @@
+# Default NVIDIA CUDA 12.x Slim Profile (for Intel OpenCL/CPU use requirements-core.txt; for AMD use requirements-rocm.txt)
+-r requirements-cuda.txt

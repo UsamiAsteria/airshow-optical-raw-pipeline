@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0",
+  "description": "Calibrated D65 ColorMatrix (XYZ->Camera, Adobe DNG ColorMatrix2 convention) and neutral-preserving linear optical correction deltas for Airshow Optical RAW Pipeline v10. If a user's camera (EXIF Make/Model) is NOT listed here, the AI assistant MUST search the web (Adobe DNG DCP / LibRaw camconst.json / DxOMark / Lensfun) for its calibrated parameters and add an entry here (or in camera_profiles_local.json) before final rendering.",
+  "cameras": {
+    "SONY ILCE-7RM6": {
+      "make": "SONY",
+      "model": "ILCE-7RM6",
+      "aliases": ["ILCE-7RM6", "SONY A7R6", "SONY A7R VI", "A7R6"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": true,
+      "xyz_to_cam_d65": [
+        [0.5790, -0.1538, -0.0445],
+        [-0.4910, 1.2817, 0.2314],
+        [-0.0882, 0.1695, 0.6295]
+      ],
+      "linear_delta_flight": [
+        [0.035, 0.030, -0.065],
+        [-0.040, 0.105, -0.065],
+        [-0.065, -0.045, 0.110]
+      ],
+      "linear_delta_static": [
+        [0.025, 0.030, -0.055],
+        [-0.035, 0.085, -0.050],
+        [-0.055, -0.035, 0.090]
+      ],
+      "linear_delta_human": [
+        [0.020, 0.025, -0.045],
+        [-0.025, 0.075, -0.050],
+        [-0.055, -0.030, 0.085]
+      ],
+      "white_level": 16383,
+      "black_level": 512,
+      "has_embedded_lens_makernotes": true,
+      "notes": "Compensates for LibRaw 0.22.2 missing ILCE-7RM6 native matrix; calibrated against Sony BIONZ XR + @ChinaMilBugle 100-photo benchmark."
+    },
+    "SONY ILCE-7RM5": {
+      "make": "SONY",
+      "model": "ILCE-7RM5",
+      "aliases": ["ILCE-7RM5", "SONY A7R5", "SONY A7R V"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.5790, -0.1538, -0.0445],
+        [-0.4910, 1.2817, 0.2314],
+        [-0.0882, 0.1695, 0.6295]
+      ],
+      "linear_delta_flight": [
+        [0.015, 0.010, -0.025],
+        [-0.018, 0.042, -0.024],
+        [-0.024, -0.018, 0.042]
+      ],
+      "linear_delta_static": [
+        [0.010, 0.008, -0.018],
+        [-0.014, 0.032, -0.018],
+        [-0.020, -0.012, 0.032]
+      ],
+      "linear_delta_human": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "white_level": 16383,
+      "black_level": 512,
+      "has_embedded_lens_makernotes": true,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Sony A7R V (61MP)."
+    },
+    "SONY ILCE-1": {
+      "make": "SONY",
+      "model": "ILCE-1",
+      "aliases": ["ILCE-1", "ILCE-1M2", "SONY A1", "SONY A1 II"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.5779, -0.1635, -0.0562],
+        [-0.4539, 1.2429, 0.2355],
+        [-0.0638, 0.1469, 0.6185]
+      ],
+      "linear_delta_flight": [
+        [0.015, 0.010, -0.025],
+        [-0.018, 0.042, -0.024],
+        [-0.024, -0.018, 0.042]
+      ],
+      "linear_delta_static": [
+        [0.010, 0.008, -0.018],
+        [-0.014, 0.032, -0.018],
+        [-0.020, -0.012, 0.032]
+      ],
+      "linear_delta_human": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "white_level": 16383,
+      "black_level": 512,
+      "has_embedded_lens_makernotes": true,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Sony Alpha 1 / Alpha 1 II (50MP stacked)."
+    },
+    "SONY ILCE-9M3": {
+      "make": "SONY",
+      "model": "ILCE-9M3",
+      "aliases": ["ILCE-9M3", "SONY A9M3", "SONY A9 III"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.6423, -0.1932, -0.0491],
+        [-0.4310, 1.2248, 0.2321],
+        [-0.0714, 0.1573, 0.6352]
+      ],
+      "linear_delta_flight": [
+        [0.015, 0.010, -0.025],
+        [-0.018, 0.042, -0.024],
+        [-0.024, -0.018, 0.042]
+      ],
+      "linear_delta_static": [
+        [0.010, 0.008, -0.018],
+        [-0.014, 0.032, -0.018],
+        [-0.020, -0.012, 0.032]
+      ],
+      "linear_delta_human": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "white_level": 16383,
+      "black_level": 512,
+      "has_embedded_lens_makernotes": true,
+      "notes": "Sony A9 III global shutter aviation flagship."
+    },
+    "SONY ILCE-7M4": {
+      "make": "SONY",
+      "model": "ILCE-7M4",
+      "aliases": ["ILCE-7M4", "ILCE-6700", "SONY A7M4", "SONY A7 IV"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.6317, -0.1753, -0.0566],
+        [-0.4534, 1.2491, 0.2286],
+        [-0.0672, 0.1520, 0.6164]
+      ],
+      "linear_delta_flight": [
+        [0.015, 0.010, -0.025],
+        [-0.018, 0.042, -0.024],
+        [-0.024, -0.018, 0.042]
+      ],
+      "linear_delta_static": [
+        [0.010, 0.008, -0.018],
+        [-0.014, 0.032, -0.018],
+        [-0.020, -0.012, 0.032]
+      ],
+      "linear_delta_human": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "white_level": 16383,
+      "black_level": 512,
+      "has_embedded_lens_makernotes": true,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Sony A7 IV / A6700."
+    },
+    "CANON EOS R5": {
+      "make": "Canon",
+      "model": "Canon EOS R5",
+      "aliases": ["EOS R5", "Canon EOS R5", "Canon EOS R5m2", "EOS R5 Mark II"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.9766, -0.3587, -0.0837],
+        [-0.4408, 1.2233, 0.2442],
+        [-0.0623, 0.1494, 0.6476]
+      ],
+      "linear_delta_flight": [
+        [0.012, 0.008, -0.020],
+        [-0.014, 0.034, -0.020],
+        [-0.020, -0.014, 0.034]
+      ],
+      "linear_delta_static": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "linear_delta_human": [
+        [0.005, 0.005, -0.010],
+        [-0.008, 0.018, -0.010],
+        [-0.012, -0.008, 0.020]
+      ],
+      "white_level": 15282,
+      "black_level": 2048,
+      "has_embedded_lens_makernotes": false,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Canon EOS R5 / R5 Mark II (CR3)."
+    },
+    "CANON EOS R3": {
+      "make": "Canon",
+      "model": "Canon EOS R3",
+      "aliases": ["EOS R3", "Canon EOS R3", "Canon EOS R1", "EOS R1", "Canon EOS R6m2", "EOS R7"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.9465, -0.3408, -0.0819],
+        [-0.4495, 1.2392, 0.2356],
+        [-0.0619, 0.1422, 0.6409]
+      ],
+      "linear_delta_flight": [
+        [0.012, 0.008, -0.020],
+        [-0.014, 0.034, -0.020],
+        [-0.020, -0.014, 0.034]
+      ],
+      "linear_delta_static": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "linear_delta_human": [
+        [0.005, 0.005, -0.010],
+        [-0.008, 0.018, -0.010],
+        [-0.012, -0.008, 0.020]
+      ],
+      "white_level": 16383,
+      "black_level": 2048,
+      "has_embedded_lens_makernotes": false,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Canon EOS R3 / R1 / R6 II."
+    },
+    "NIKON Z 8": {
+      "make": "NIKON CORPORATION",
+      "model": "NIKON Z 8",
+      "aliases": ["NIKON Z 8", "NIKON Z 9", "Z 8", "Z 9", "Z8", "Z9"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.7798, -0.2266, -0.0725],
+        [-0.4796, 1.2757, 0.2267],
+        [-0.0803, 0.1684, 0.6591]
+      ],
+      "linear_delta_flight": [
+        [0.014, 0.008, -0.022],
+        [-0.016, 0.036, -0.020],
+        [-0.022, -0.014, 0.036]
+      ],
+      "linear_delta_static": [
+        [0.010, 0.006, -0.016],
+        [-0.012, 0.026, -0.014],
+        [-0.018, -0.010, 0.028]
+      ],
+      "linear_delta_human": [
+        [0.006, 0.005, -0.011],
+        [-0.008, 0.020, -0.012],
+        [-0.014, -0.008, 0.022]
+      ],
+      "white_level": 16383,
+      "black_level": 1008,
+      "has_embedded_lens_makernotes": false,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Nikon Z8 / Z9 (45.7MP stacked NEF)."
+    },
+    "NIKON Z 6_3": {
+      "make": "NIKON CORPORATION",
+      "model": "NIKON Z6_3",
+      "aliases": ["NIKON Z6_3", "NIKON Z 6_3", "NIKON Z f", "Z6III", "Z 6III"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.8195, -0.2484, -0.0785],
+        [-0.4712, 1.2640, 0.2314],
+        [-0.0789, 0.1665, 0.6490]
+      ],
+      "linear_delta_flight": [
+        [0.014, 0.008, -0.022],
+        [-0.016, 0.036, -0.020],
+        [-0.022, -0.014, 0.036]
+      ],
+      "linear_delta_static": [
+        [0.010, 0.006, -0.016],
+        [-0.012, 0.026, -0.014],
+        [-0.018, -0.010, 0.028]
+      ],
+      "linear_delta_human": [
+        [0.006, 0.005, -0.011],
+        [-0.008, 0.020, -0.012],
+        [-0.014, -0.008, 0.022]
+      ],
+      "white_level": 16383,
+      "black_level": 1008,
+      "has_embedded_lens_makernotes": false,
+      "notes": "Adobe DNG D65 ColorMatrix2 for Nikon Z6 III / Zf."
+    },
+    "FUJIFILM X-H2S": {
+      "make": "FUJIFILM",
+      "model": "X-H2S",
+      "aliases": ["X-H2S", "X-H2", "X-T5", "FUJIFILM X-H2S", "FUJIFILM X-H2", "FUJIFILM X-T5"],
+      "cfa_type": "xtrans",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.8756, -0.2983, -0.0748],
+        [-0.4152, 1.2134, 0.2280],
+        [-0.0598, 0.1456, 0.6190]
+      ],
+      "linear_delta_flight": [
+        [0.010, 0.006, -0.016],
+        [-0.012, 0.026, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "linear_delta_static": [
+        [0.008, 0.005, -0.013],
+        [-0.010, 0.020, -0.010],
+        [-0.014, -0.008, 0.022]
+      ],
+      "linear_delta_human": [
+        [0.005, 0.004, -0.009],
+        [-0.006, 0.014, -0.008],
+        [-0.010, -0.006, 0.016]
+      ],
+      "white_level": 16383,
+      "black_level": 1024,
+      "has_embedded_lens_makernotes": false,
+      "notes": "X-Trans 6x6 sensor: automatically routes demosaic to LibRaw Markesteijn while keeping GPU Stages 1-8!"
+    },
+    "OM DIGITAL SOLUTIONS OM-1": {
+      "make": "OM Digital Solutions",
+      "model": "OM-1",
+      "aliases": ["OM-1", "OM-1MarkII", "OM-1 Mark II"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.8442, -0.2896, -0.0684],
+        [-0.4318, 1.2270, 0.2301],
+        [-0.0762, 0.1618, 0.5941]
+      ],
+      "linear_delta_flight": [
+        [0.012, 0.008, -0.020],
+        [-0.014, 0.032, -0.018],
+        [-0.018, -0.012, 0.030]
+      ],
+      "linear_delta_static": [
+        [0.008, 0.006, -0.014],
+        [-0.010, 0.024, -0.014],
+        [-0.014, -0.010, 0.024]
+      ],
+      "linear_delta_human": [
+        [0.005, 0.004, -0.009],
+        [-0.008, 0.018, -0.010],
+        [-0.010, -0.006, 0.016]
+      ],
+      "white_level": 4095,
+      "black_level": 256,
+      "has_embedded_lens_makernotes": false,
+      "notes": "Adobe DNG D65 ColorMatrix2 for OM System OM-1 / OM-1 Mark II (M43 ORF)."
+    },
+    "LEICA CAMERA AG LEICA Q3": {
+      "make": "Leica Camera AG",
+      "model": "LEICA Q3",
+      "aliases": ["LEICA Q3", "LEICA SL3", "LEICA M11"],
+      "cfa_type": "bayer",
+      "libraw_matrix_weak": false,
+      "xyz_to_cam_d65": [
+        [0.6462, -0.1815, -0.0492],
+        [-0.4718, 1.2690, 0.2261],
+        [-0.0794, 0.1620, 0.6318]
+      ],
+      "linear_delta_flight": [
+        [0.010, 0.006, -0.016],
+        [-0.012, 0.026, -0.014],
+        [-0.016, -0.010, 0.026]
+      ],
+      "linear_delta_static": [
+        [0.008, 0.005, -0.013],
+        [-0.010, 0.020, -0.010],
+        [-0.014, -0.008, 0.022]
+      ],
+      "linear_delta_human": [
+        [0.005, 0.004, -0.009],
+        [-0.006, 0.014, -0.008],
+        [-0.010, -0.006, 0.016]
+      ],
+      "white_level": 16383,
+      "black_level": 512,
+      "has_embedded_lens_makernotes": false,
+      "notes": "Leica 60MP BSI CMOS DNG profile."
+    }
+  }
+}

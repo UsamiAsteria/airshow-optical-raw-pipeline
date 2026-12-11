@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Airshow Pipeline Culling Decisions",
+  "type": "object",
+  "required": ["decisions"],
+  "properties": {
+    "mode": { "type": "string" },
+    "summary": { "type": "object" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["uid", "path", "action"],
+        "properties": {
+          "uid": { "type": "string" },
+          "filename": { "type": "string" },
+          "path": { "type": "string" },
+          "action": { "type": "string", "enum": ["keep", "reject"] },
+          "is_hero": { "type": "boolean" },
+          "tier": { "type": "string", "enum": ["S", "A", "B", "X"] },
+          "score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airshow Optical RAW Pipeline v10 — 离线控制台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>AIRSHOW OPTICAL RAW PIPELINE <span class="badge">v10</span></h1>
+        <p class="sub">100% 确定性 16-bit 多卡光学管线（NVIDIA / AMD / Intel / CPU） · 零 AI 生成 · 1px 细腻黑白颗粒 · 14-bit DNG + Q100 sRGB-ICC</p>
+      </div>
+    </div>
+    <div class="telemetry" id="telemetry">
+      <div class="stat"><span class="k">GPU</span><span class="v" id="gpuName">检测中...</span></div>
+      <div class="stat"><span class="k">动态显存 (自动 95%)</span><span class="v" id="gpuVram">--</span></div>
+      <div class="stat"><span class="k">内存</span><span class="v" id="hostRam">--</span></div>
+      <div class="stat"><span class="k">ICC</span><span class="v ok" id="iccInfo">--</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="runner">1. 离线全流程控制台</button>
+    <button class="tab" data-tab="handoff">2. AI 对话框 Prompt &amp; JSON 协同</button>
+    <button class="tab" data-tab="gallery">3. 成品审核 &amp; 200% 色散放大镜</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: PIPELINE RUNNER -->
+    <section id="tab-runner" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>目录与运行参数</h2>
+          <label>RAW 原片输入目录（支持多个路径，用换行分隔）</label>
+          <textarea id="inDirs" rows="2" placeholder="/data/input&#10;或 D:\RawShoot\1210">/data/input</textarea>
+
+          <label>扫描工作目录（存放 scan_index.json / 缩略图 / 选图拼图）</label>
+          <input id="workDir" value="/data/work" />
+
+          <label>精修成品输出目录（自动生成 JPG / DNG / BA / 艺术指导台账）</label>
+          <input id="outDir" value="/data/output" />
+
+          <label>艺术指导配方文件（AI 生成或自动路由的 recipes.json）</label>
+          <input id="recipesPath" value="/data/work/recipes.json" />
+
+          <div class="row-2">
+            <div>
+              <label>光学引擎版本</label>
+              <select id="engineSel">
+                <option value="v10" selected>v10（10倍融合加速 + 1px 细腻黑白颗粒 + 3层去色散）</option>
+                <option value="v8.4_solar">v8.4 Solar（重阴天太阳星历渐变 + 3层去色散）</option>
+              </select>
+            </div>
+            <div>
+              <label>影调模式</label>
+              <select id="styleSel">
+                <option value="high_open" selected>high_open（高鲜亮+背光机腹通透提亮）</option>
+                <option value="high">high（高鲜亮蓝天）</option>
+                <option value="standard">standard（均衡标准）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="chkDng" checked /> 导出原画无损 14-bit DNG + XMP（核心规则，默认开启）</label>
+            <label class="chk"><input type="checkbox" id="chkBa" checked /> 导出 Before/After 对比卡</label>
+            <label class="chk"><input type="checkbox" id="chkHdd" /> 机械硬盘顺序读取防卡顿模式（--sequential-io）</label>
+          </div>
+
+          <div class="btn-grid">
+            <button class="btn primary" id="btnScan">① 光学扫描 &amp; 生成拼图</button>
+            <button class="btn" id="btnAutoRoute">② 零大模型自动 1/3 选图+路由</button>
+            <button class="btn accent" id="btnRender">③ 启动 GPU 精修 + DNG 导出</button>
+            <button class="btn" id="btnAudit">④ 全量色散/ICC/高光质量审计</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>实时任务进度与日志</h2>
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span id="jobTitle">空闲待命</span>
+              <span id="jobPct">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="jobFill" style="width:0%"></div></div>
+            <div class="job-meta" id="jobMeta">显存自动按当前 GPU 容量吃满 ~95% 且防溢出（不固化具体 GB 数值）。</div>
+          </div>
+          <pre class="log-box" id="logBox">等待执行指令...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI HANDOFF -->
+    <section id="tab-handoff" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>复制完整 Prompt 到任意 AI 对话框</h2>
+          <p class="hint">将下方完整 Prompt 直接粘贴进 Claude / Gemini / ChatGPT / Antigravity / Codex 对话框，AI 会自动从 GitHub 拉取本仓库、加载全部 7 项航空摄影 Skill，并按规范指挥离线 GPU 引擎完成全流程。</p>
+          <div class="btn-row">
+            <button class="btn primary" id="btnCopyCn">一键复制中文完整 Prompt</button>
+            <button class="btn" id="btnCopyEn">Copy English Prompt</button>
+          </div>
+          <div class="skills-bar" id="skillsBar"></div>
+          <textarea id="promptBox" rows="18" readonly></textarea>
+        </div>
+
+        <div class="card">
+          <h2>粘贴 AI 生成的 recipes.json / cull_decisions.json</h2>
+          <p class="hint">把 AI 审完拼图后产出的 JSON 直接粘贴到这里一键落盘，再切回「控制台」点 GPU 精修即可。</p>
+          <label>保存目标路径</label>
+          <input id="jsonSavePath" value="/data/work/recipes.json" />
+          <label>JSON 内容</label>
+          <textarea id="jsonPasteBox" rows="16" placeholder='{"schema_version":"10.0","photos":[...]}'></textarea>
+          <div class="btn-row">
+            <button class="btn accent" id="btnSaveJson">校验并保存 JSON</button>
+            <span id="jsonStatus" class="hint"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GALLERY & 200% LOUPE -->
+    <section id="tab-gallery" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <input id="galDir" value="/data/output" placeholder="输入成品目录（包含 JPG/ BA/ DNG/）" />
+          <button class="btn primary" id="btnLoadGal">加载成品列表</button>
+          <span class="hint" id="galCounts"></span>
+        </div>
+        <div class="gal-layout">
+          <div class="gal-list" id="galList"></div>
+          <div class="gal-viewer">
+            <div class="viewer-bar">
+              <span id="viewTitle">选择左侧照片预览</span>
+              <div class="btn-row">
+                <button class="btn sm" id="btnModeBa">Before/After 对比</button>
+                <button class="btn sm" id="btnModeJpg">成片原图（点图开 200% 放大镜）</button>
+              </div>
+            </div>
+            <div class="viewer-stage" id="viewerStage">
+              <img id="viewImg" alt="preview" />
+              <div id="loupe" class="loupe hidden"></div>
+            </div>
+            <div class="audit-strip" id="auditStrip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

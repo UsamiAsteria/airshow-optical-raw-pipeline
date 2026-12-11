@@ -1,0 +1,51 @@
+# ==============================================================================
+# Airshow Optical RAW Pipeline v10 — Ultra-Slim Intel Arc/Xe OpenCL + Universal CPU Image (~350MB!)
+#   - Accelerates automatically on Intel Arc / Iris Xe / UHD & AMD OpenCL GPUs via cv2.UMat!
+#   - Automatically falls back to Multi-Core SIMD CPU if no GPU is passed through.
+#   - Build: docker build -f Dockerfile.intel -t airshow-optical-pipeline:v10-intel .
+# ==============================================================================
+ARG BASE_IMAGE=python:3.12-slim-bookworm
+FROM ${BASE_IMAGE}
+
+ARG OFFLINE_WHEELS=0
+ARG PIP_INDEX_URL=""
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    AIRSHOW_BACKEND=auto
+
+# Install minimal OpenCL ICD (Intel NEO OpenCL + Mesa/generic ICD) + LibRaw/OpenCV runtime
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 libglib2.0-0 liblcms2-2 ocl-icd-libopencl1 intel-opencl-icd \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
+
+WORKDIR /app
+
+COPY requirements-core.txt /app/
+COPY wheelhouse* /app/wheelhouse/
+
+RUN IDX_FLAG=""; \
+    if [ -n "${PIP_INDEX_URL}" ]; then IDX_FLAG="-i ${PIP_INDEX_URL}"; fi; \
+    if [ "${OFFLINE_WHEELS}" = "1" ]; then \
+        pip install --no-cache-dir --no-index --find-links=/app/wheelhouse -r /app/requirements-core.txt; \
+    else \
+        pip install --no-cache-dir ${IDX_FLAG} -r /app/requirements-core.txt; \
+    fi \
+    && rm -rf /app/wheelhouse /root/.cache/pip \
+    && find /usr/local/lib/python3.12/site-packages -type d \( -name "tests" -o -name "test" -o -name "__pycache__" \) -exec rm -rf {} + 2>/dev/null || true
+
+COPY pyproject.toml README.md LICENSE /app/
+COPY airshow_pipeline /app/airshow_pipeline
+COPY skills /app/skills
+COPY prompts /app/prompts
+COPY schemas /app/schemas
+COPY scripts /app/scripts
+
+RUN pip install --no-cache-dir --no-deps --no-build-isolation -e /app \
+    && mkdir -p /data/input /data/work /data/output
+
+EXPOSE 8765
+
+ENTRYPOINT ["airshow-pipeline"]
+CMD ["ui", "--host", "0.0.0.0", "--port", "8765", "--data-dir", "/data"]

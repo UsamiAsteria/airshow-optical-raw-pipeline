@@ -1,0 +1,8 @@
+# Ultra-Lean Core Dependencies (~150MB unpacked — ZERO scipy, ZERO bm3d, ZERO piexif, ZERO tifffile, ZERO PyTorch!)
+numpy>=1.26.0
+opencv-python-headless>=4.10.0
+pillow>=10.4.0
+rawpy>=0.23.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0

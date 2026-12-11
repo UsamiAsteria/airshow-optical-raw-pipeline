@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airshow-optical-pipeline"
+version = "10.0.0"
+description = "100% Deterministic 16-bit Multi-Vendor GPU Optical RAW Pipeline for Aviation & Airshow Photography (10x Turbo Mega-Kernels, 3-Layer CA Fix, 1px Monochrome Grain, Lossless 14-bit DNG, Zero AI Generation)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.scripts]
+airshow-pipeline = "airshow_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["airshow_pipeline*"]
+
+[tool.setuptools.package-data]
+airshow_pipeline = ["assets/*.icc", "assets/*.json", "webui/static/*"]

@@ -1,0 +1,6 @@
+# NVIDIA CUDA 12.x Slim GPU Requirements
+# ZERO nvidia-cublas-cu12 (-450MB) and ZERO nvidia-curand-cu12 (-80MB) thanks to custom fused kernels!
+-r requirements-core.txt
+cupy-cuda12x>=13.3.0
+nvidia-cuda-nvrtc-cu12
+nvidia-cuda-runtime-cu12

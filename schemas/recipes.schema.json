@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Airshow Pipeline Per-Photo Art Direction Recipes v10",
+  "type": "object",
+  "required": ["photos"],
+  "properties": {
+    "schema_version": { "type": "string", "default": "10.0" },
+    "engine": { "type": "string", "enum": ["v10", "v9.4", "v9.3", "v8.4_solar"], "default": "v10" },
+    "style_mode": { "type": "string", "enum": ["standard", "high", "high_open"], "default": "high_open" },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["idx", "uid", "category", "recipe"],
+        "properties": {
+          "idx": { "type": "integer", "minimum": 1 },
+          "uid": { "type": "string" },
+          "filename": { "type": "string" },
+          "path": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["flight_jet", "flight_aerobatics", "flight_stealth", "flight_heli", "flight_heavy", "static_mech", "ground_human"]
+          },
+          "tier": { "type": "string", "enum": ["S", "A", "B"] },
+          "score": { "type": "number", "minimum": 0, "maximum": 10 },
+          "subject": { "type": "string" },
+          "critique": { "type": "string" },
+          "plan": { "type": "string" },
+          "recipe": {
+            "type": "object",
+            "required": ["archetype"],
+            "properties": {
+              "archetype": {
+                "type": "string",
+                "enum": [
+                  "airy_blue_flight", "zenith_cobalt_flight", "highkey_overcast_flight",
+                  "storm_vapor_stealth", "hill_haze_takeoff", "tarmac_overcast_equip",
+                  "portrait_human", "golden_warm_ramp"
+                ]
+              },
+              "crop": { "type": ["array", "null"], "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+              "rot_deg": { "type": "number", "minimum": -7.5, "maximum": 7.5 },
+              "exp_mul": { "type": "number", "minimum": 0.75, "maximum": 1.35 },
+              "temp": { "type": "number", "minimum": -0.04, "maximum": 0.04 },
+              "tint": { "type": "number", "minimum": -0.03, "maximum": 0.03 },
+              "dehaze_add": { "type": "number", "minimum": -0.30, "maximum": 0.25 },
+              "vibrance_add": { "type": "number", "minimum": -0.15, "maximum": 0.15 },
+              "blue_sat_add": { "type": "number", "minimum": -0.20, "maximum": 0.20 },
+              "blue_lum_add": { "type": "number", "minimum": -0.15, "maximum": 0.15 },
+              "sh_lift_add": { "type": "number", "minimum": -0.05, "maximum": 0.08 },
+              "whites_add": { "type": "number", "minimum": -0.15, "maximum": 0.15 },
+              "blacks_add": { "type": "number", "minimum": -0.10, "maximum": 0.10 },
+              "yellow_smoke_clean": { "type": "boolean" },
+              "dust_spots": { "type": "array", "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

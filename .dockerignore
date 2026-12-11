@@ -1,0 +1,14 @@
+.git
+.gitignore
+dist
+data
+__pycache__
+*.pyc
+*.pyo
+*.arw
+*.ARW
+*.dng
+*.DNG
+*.tar
+*.tar.gz
+*.zip
